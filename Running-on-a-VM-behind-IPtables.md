@@ -34,7 +34,7 @@ This should show the service is running, with statuses `Loaded: loaded; enabled;
 
 ```
 cd .vscode
-podman-container -f docker_compose.yml up -d
+podman-compose -f docker-compose.yml up -d
 podman exec -it rucio-dev /bin/bash
 bash tools/run_tests.sh -ik
 
