@@ -11,16 +11,11 @@
 - Add optional hints (levels of the data tree) - don't need to be used but can for each experiment. Gives info about collocation for FTS. 
 
 ## Connections 
-- 
-- 
-- 
-
-## Functionality 
-- 
-- 
+- Subclass of `PolicyPackageAlgorithms`
+- Works with Transfer, FTS3, and Conveyor
 - 
 
 ## Workflow Diagram 
-- 
-- 
-- 
+![image](https://github.com/voetberg/rucio/assets/27649232/89530959-0fa7-4247-b434-6613e4bca9d1)
+![image](https://github.com/voetberg/rucio/assets/27649232/7e1dcf82-5fa8-4241-a4b0-360c064c18a0)
+
