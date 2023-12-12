@@ -48,7 +48,7 @@ systemctl enable --now firewalld.service
 
 podman-compose -f docker-compose.yml restart
 podman exec -it rucio-dev /bin/bash
-bash tools/run_tests.sh -ikra
+bash tools/run_tests.sh -ia
 ```
 
 
