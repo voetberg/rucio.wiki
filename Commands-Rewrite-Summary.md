@@ -73,7 +73,10 @@ Creates the upper level constructs
 * `rucio list-content-history` -> `rucio did content history`
 
 # Release Plan
-
+1. Release the new client as default in help menu, keep old command structure functional. Allow users to see the old help menu using `--legacy`
+2. Remove automatic running of old commands, require a kwarg argument to use the old structure.
+3. Remove option to run old commands, completely transition to new structure. 
+4. Change implementation of commands themselves to allow multiple output types (i.e. - each operation returns the same structure, format either as a returned json or rich cli output to end user)
 
 # Complete mapping
 If an old command is run that has a one-to-one equivalent, a print out asking the user to swap to the new command will be shown. 
@@ -172,5 +175,8 @@ If a one-to-one mapping cannot be found, it will instead invite the user to look
 * "replicas set-tombstone": "replica tombstone"
 
 # Compromises 
+* Subcommands do not have default operations (limitation of argparse) 
+* Logger is initialized twice - once for the command itself and once for the exception handler. Global logger initialization does not work when code is broken into multiple files. (But it's worth it for organization purposes) 
+* Attempts to use old commands that fail do not show the help menu for the old command, just the new menu. 
 
 # Potential Improvements 
