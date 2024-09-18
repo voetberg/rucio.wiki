@@ -72,6 +72,115 @@ Creates the upper level constructs
 * `rucio-admin identity add` -> `rucio account identity add` (identity has been brought under the account umbrella)
 * `rucio list-content-history` -> `rucio did content history`
 
+## Help Menus
+
+### Root 
+```
+[root@fc2384f92180 rucio]# rucio -h 
+usage: rucio [-h] [--version] [--config CONFIG] [--verbose] [-H ADDRESS] [--auth-host ADDRESS] [-a ISSUER] [-S AUTH_STRATEGY] [-T TIMEOUT] [--user-agent USER_AGENT] [--vo VO] [-u USERNAME] [-pwd PASSWORD]
+             [--oidc-user OIDC_USERNAME] [--oidc-password OIDC_PASSWORD] [--oidc-scope OIDC_SCOPE] [--oidc-audience OIDC_AUDIENCE] [--oidc-auto] [--oidc-polling]
+             [--oidc-refresh-lifetime OIDC_REFRESH_LIFETIME] [--oidc-issuer OIDC_ISSUER] [--certificate CERTIFICATE] [--ca-certificate CA_CERTIFICATE]
+             {account,config,did,replica,rse,rule,scope,subscription,ping,whoami,test-server,lifetime-exception} ...
+
+positional arguments:
+  {account,config,did,replica,rse,rule,scope,subscription,ping,whoami,test-server,lifetime-exception}
+                        Command to execute, see `{command} -h` for more details and subcommands.
+
+optional arguments:
+  -h, --help            show this help message and exit
+
+...
+```
+
+### Command 
+```
+[root@fc2384f92180 rucio]# rucio account -h 
+usage: rucio account [-h] [--type {USER,SERVICE,GROUP}] [-a ACCOUNT] [--id IDENTITY] [--filters FILTERS] {ban,attribute,limit,identity,list,add,info,remove,usage,set} ...
+
+Default Operation: list
+Methods to add or change accounts for users, groups, and services. Used to assign privileges.
+Operations: ['list', 'add', 'info', 'remove', 'usage', 'set']
+Subcommands: ['ban', 'attribute', 'limit', 'identity']
+
+Usage Example:
+$ rucio account  # List all accounts on the instance$ rucio account add --account user_jdoe --type USER  # Create a new user account
+$ rucio account set --account user_jdoe --key email --value jdoe@cern.ch  # Update jdoe's email
+$ rucio account usage --account root  # Show all the usage history for the account root
+
+positional arguments:
+  {ban,attribute,limit,identity,list,add,info,remove,usage,set}
+    ban                 Disable an account. In case of accidental ban, use `$ rucio account ban remove`
+    attribute           Add additional key/value pairs associated with an account for organizational purposes.
+    limit               Manage storage limits for an account at a given RSE.
+    identity            Manage identities (DNs) on an account.
+    list                List accounts.
+    add                 Add a new account.
+    info                Get all stats on an account, including status, account type, and dates of creation and updates.
+    remove              Delete an account.
+    usage               See historical usage for an account
+    set                 Change the basic account settings.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --type {USER,SERVICE,GROUP}
+                        Account Type
+  -a ACCOUNT, --account ACCOUNT
+                        Account name
+  --id IDENTITY         Identity (e.g. DN)
+  --filters FILTERS     Filter arguments in form `key=value,another_key=next_value`
+```
+
+### Command + Operation
+
+```
+[root@fc2384f92180 rucio]# rucio account add -h 
+usage: rucio account add [-h] [--type ACCOUNTTYPE] [-a ACCOUNT] [--email ACCOUNTEMAIL]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --type ACCOUNTTYPE    Account Type (USER, GROUP, SERVICE)
+  -a ACCOUNT, --account ACCOUNT
+                        Account name
+  --email ACCOUNTEMAIL  Add an email address associated with the account
+```
+### Command + Subcommand 
+
+```
+[root@fc2384f92180 rucio]# rucio account limit -h 
+usage: rucio account limit [-h] {list,add,remove} ...
+
+Manage storage limits for an account at a given RSE.
+Operations: ['list', 'add', 'remove']
+
+Usage Example:
+$ rucio account  # List all accounts on the instance$ rucio account add --account user_jdoe --type USER  # Create a new user account
+$ rucio account set --account user_jdoe --key email --value jdoe@cern.ch  # Update jdoe's email
+$ rucio account usage --account root  # Show all the usage history for the account root
+
+positional arguments:
+  {list,add,remove}
+    list             Show limits for an account at a given RSE.
+    add              Add or update limits for an account.
+    remove           Remove all limits for given account/rse/locality.
+
+optional arguments:
+  -h, --help         show this help message and exit
+```
+### Command + Subcommand + Operation
+```
+[root@fc2384f92180 rucio]# rucio account limit list -h 
+usage: rucio account limit list [-h] -a ACCOUNT [-r RSE] [--bytes BYTES] [--locality [{local,global}]]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -a ACCOUNT, --account ACCOUNT
+                        Account name
+  -r RSE, --rse RSE     RSE expression
+  --bytes BYTES         Value can be specified in bytes ("10000"), with a storage unit ("10GB"), or "infinity"
+  --locality [{local,global}]
+                        Global or local limit scope.
+```
+
 # Release Plan
 1. Release the new client as default in help menu, keep old command structure functional. Allow users to see the old help menu using `--legacy`
 2. Remove automatic running of old commands, require a kwarg argument to use the old structure.
