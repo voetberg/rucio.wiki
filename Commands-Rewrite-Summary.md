@@ -59,7 +59,9 @@ Creates the upper level constructs
 8. lifetime-exception 
 * Operations: ['add'] 
 * Subcommands: None 
-
+9. rule 
+* Operations: ['add', 'remove', 'info', 'history', 'set', 'list']
+* Subcommands: None
 
 # Examples
 ## Basic Commands: 
